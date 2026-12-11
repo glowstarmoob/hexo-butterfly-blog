@@ -3,17 +3,24 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Hexo
-subtitle: ''
-description: ''
+title: Starry Blog
+subtitle: '记录技术，分享生活'
+description: '一个专注于技术学习与开发实践的个人博客'
 keywords:
-author: John Doe
-language: en
+  - Java
+  - Spring Boot
+  - Vue
+  - MySQL
+  - Oracle
+  - Hexo
+author: Starry
+language: zh-CN
 timezone: ''
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://example.com
+url: https://glowstarmoob.github.io/
+root: /hexo-butterfly-blog/
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -96,7 +103,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: landscape
+theme: butterfly
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment

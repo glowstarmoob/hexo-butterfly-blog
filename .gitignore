@@ -1,10 +1,21 @@
+# Dependencies
+node_modules/
+
+# Hexo generated files
+public/
+db.json
+.deploy_git/
+.deploy*/
+
+# System files
 .DS_Store
 Thumbs.db
-db.json
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+
+# Other
 *.log
-node_modules/
-public/
-.deploy*/
 _multiconfig.yml
-.github
-.idea
