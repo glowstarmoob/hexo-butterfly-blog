@@ -1,0 +1,80 @@
+name: Deploy Hexo Blog
+
+# 触发条件
+on:
+  # 推送 main 分支时自动部署
+  push:
+    branches:
+      - main
+
+  # 支持在 GitHub Actions 页面手动触发
+  workflow_dispatch:
+
+# 工作流权限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 防止多个部署任务同时执行
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  # 第一阶段：构建静态网站
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 拉取项目源码及 Butterfly 子模块
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      # 2. 配置 Node.js 环境
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # 3. 配置 GitHub Pages
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      # 4. 安装项目依赖
+      - name: Install dependencies
+        run: npm ci
+
+      # 5. 清理旧构建文件
+      - name: Clean
+        run: npm run clean
+
+      # 6. 生成静态网站
+      - name: Generate
+        run: npm run build
+
+      # 7. 上传静态网站构建产物
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  # 第二阶段：部署到 GitHub Pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    # 仅 main 分支允许部署
+    if: github.ref == 'refs/heads/main'
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
