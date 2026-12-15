@@ -1,0 +1,16 @@
+# =========================================================
+# Starry Blog - Friend Links
+# =========================================================
+
+# 友链分组
+# 后续增加友链时按照以下结构添加：
+#
+# - class_name: 技术博客
+#   class_desc: 值得关注的技术分享与开发实践。
+#   link_list:
+#     - name: 网站名称
+#       link: https://example.com/
+#       avatar: https://example.com/avatar.png
+#       descr: 网站简介
+
+[]

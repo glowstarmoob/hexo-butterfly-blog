@@ -1,0 +1,14 @@
+top:
+  - class_name: card-starry-tech
+    id_name: card-starry-tech
+    name: 技术方向
+    icon: fas fa-code
+    html: |
+      <div class="starry-tech-tags">
+        <span>Java</span>
+        <span>Spring Boot</span>
+        <span>Vue</span>
+        <span>MySQL</span>
+        <span>Oracle</span>
+        <span>Hexo</span>
+      </div>

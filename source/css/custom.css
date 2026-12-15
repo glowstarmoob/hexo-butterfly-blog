@@ -1,0 +1,3283 @@
+/* =========================================================
+   Starry Blog - Custom Design System
+   Version: 1.0.0
+   Based on: Hexo + Butterfly 5.7.3
+
+   Design:
+   Modern Editorial + Developer Blog
+   ========================================================= */
+
+
+/* =========================================================
+   01. Design Tokens
+   ========================================================= */
+
+:root {
+    /* Brand */
+    --starry-primary: #526DEB;
+    --starry-primary-hover: #3E59D6;
+    --starry-accent: #14B8A6;
+
+    /* Light mode */
+    --starry-page-bg: #F5F7FC;
+    --starry-card-bg: #FFFFFF;
+
+    --starry-text: #243248;
+    --starry-text-secondary: #65738A;
+    --starry-text-muted: #8590A3;
+
+    --starry-border: #E7EDF5;
+
+    /* Shape */
+    --starry-radius: 18px;
+    --starry-radius-sm: 12px;
+
+    /* Shadow */
+    --starry-shadow:
+            0 8px 28px rgba(35, 52, 82, 0.055);
+
+    --starry-shadow-hover:
+            0 14px 36px rgba(35, 52, 82, 0.10);
+
+    /* Transition */
+    --starry-transition:
+            0.25s ease;
+}
+
+
+/* =========================================================
+   02. Dark Mode
+   ========================================================= */
+
+html[data-theme="dark"] {
+    --starry-page-bg: #0E1525;
+    --starry-card-bg: #151F32;
+
+    --starry-text: #E5EAF5;
+    --starry-text-secondary: #A4B0C4;
+    --starry-text-muted: #8492A9;
+
+    --starry-border: #29364B;
+
+    --starry-shadow:
+            0 8px 28px rgba(0, 0, 0, 0.16);
+
+    --starry-shadow-hover:
+            0 14px 36px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   03. Global
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--starry-page-bg);
+    color: var(--starry-text);
+
+    transition:
+            background-color var(--starry-transition),
+            color var(--starry-transition);
+}
+
+a {
+    transition:
+            color var(--starry-transition),
+            opacity var(--starry-transition);
+}
+
+::selection {
+    color: #FFFFFF;
+    background-color: var(--starry-primary);
+}
+
+
+/* =========================================================
+   04. Homepage Hero
+   ========================================================= */
+
+#page-header.full_page {
+    height: 420px !important;
+    overflow: hidden;
+
+    background:
+            radial-gradient(
+                    circle at 18% 20%,
+                    rgba(112, 145, 255, 0.27),
+                    transparent 30%
+            ),
+            radial-gradient(
+                    circle at 82% 72%,
+                    rgba(20, 184, 166, 0.16),
+                    transparent 32%
+            ),
+            linear-gradient(
+                    125deg,
+                    #14243D 0%,
+                    #213B61 48%,
+                    #48589F 100%
+            ) !important;
+}
+
+/* Subtle star texture */
+#page-header.full_page::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+            radial-gradient(
+                    rgba(255, 255, 255, 0.48) 0.8px,
+                    transparent 0.9px
+            );
+
+    background-size: 36px 36px;
+
+    opacity: 0.16;
+}
+
+/* Hero title */
+#page-header.full_page #site-title {
+    color: #FFFFFF;
+
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 750;
+    letter-spacing: 0.025em;
+
+    text-shadow: none;
+}
+
+/* Hero subtitle */
+#page-header.full_page #site-subtitle {
+    margin-top: 18px;
+
+    color: rgba(255, 255, 255, 0.82);
+
+    font-size: 16px;
+    letter-spacing: 0.04em;
+}
+
+/* Social icons in Hero */
+#page-header.full_page #site_social_icons a {
+    color: #FFFFFF;
+}
+
+/* Scroll indicator */
+#page-header.full_page #scroll-down {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* =========================================================
+   05. Navigation
+   ========================================================= */
+
+/* Transparent navigation on homepage */
+#page-header.full_page #nav {
+    background: rgba(255, 255, 255, 0.055);
+
+    border-bottom:
+            1px solid rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+#page-header.full_page #nav a {
+    color: #FFFFFF;
+}
+
+/* Navigation after scrolling */
+#page-header.nav-fixed #nav {
+    background: rgba(255, 255, 255, 0.90);
+
+    border-bottom:
+            1px solid var(--starry-border);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+#page-header.nav-fixed #nav a {
+    color: var(--starry-text);
+}
+
+/* Dark navigation */
+html[data-theme="dark"] #page-header.nav-fixed #nav {
+    background: rgba(21, 31, 50, 0.92);
+    border-bottom-color: var(--starry-border);
+}
+
+html[data-theme="dark"] #page-header.nav-fixed #nav a {
+    color: var(--starry-text);
+}
+
+
+/* =========================================================
+   06. Content Cards
+   ========================================================= */
+
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+#post,
+#page,
+#archive,
+#tag,
+#category {
+    border: 1px solid var(--starry-border);
+
+    border-radius: var(--starry-radius);
+
+    box-shadow: var(--starry-shadow);
+
+    transition:
+            box-shadow var(--starry-transition),
+            transform var(--starry-transition),
+            background-color var(--starry-transition);
+}
+
+/* Card backgrounds */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+#post,
+#page,
+#archive,
+#tag,
+#category {
+    background-color: var(--starry-card-bg);
+}
+
+/* Article card hover */
+#recent-posts > .recent-post-item:hover {
+    box-shadow: var(--starry-shadow-hover);
+    transform: translateY(-3px);
+}
+
+/* Sidebar cards */
+#aside-content .card-widget {
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   07. Article and Page Typography
+   ========================================================= */
+
+#article-container {
+    line-height: 1.85;
+    color: var(--starry-text);
+}
+
+#article-container a {
+    color: var(--starry-primary);
+}
+
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4 {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+
+/* =========================================================
+   08. Images
+   ========================================================= */
+
+#article-container img {
+    max-width: 100%;
+    height: auto;
+
+    border-radius: var(--starry-radius-sm);
+}
+
+
+/* =========================================================
+   09. Pagination
+   ========================================================= */
+
+#pagination .page-number,
+#pagination .extend {
+    border-radius: 10px;
+    transition: all var(--starry-transition);
+}
+
+
+/* =========================================================
+   10. Responsive Layout
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    #page-header.full_page {
+        height: 340px !important;
+    }
+
+    #page-header.full_page #site-title {
+        font-size: 2.2rem;
+    }
+
+    #page-header.full_page #site-subtitle {
+        font-size: 14px;
+        padding: 0 18px;
+    }
+
+    #recent-posts > .recent-post-item,
+    #aside-content .card-widget,
+    #post,
+    #page {
+        border-radius: 14px;
+    }
+
+    #recent-posts > .recent-post-item {
+        margin-bottom: 18px;
+    }
+}
+
+
+/* =========================================================
+   11. Accessibility
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* =========================================================
+   12. Homepage Article Cards
+   ========================================================= */
+
+#recent-posts > .recent-post-item {
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Article title */
+#recent-posts .recent-post-info .article-title {
+    color: var(--starry-text);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.5;
+    transition: color var(--starry-transition);
+}
+
+#recent-posts .recent-post-info .article-title:hover {
+    color: var(--starry-primary);
+}
+
+/* Sticky article icon */
+#recent-posts .article-title .sticky {
+    color: var(--starry-primary);
+    margin-right: 6px;
+}
+
+/* Article metadata */
+#recent-posts .article-meta-wrap {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    font-size: 0.82rem;
+    color: var(--starry-text-muted);
+}
+
+/* Article excerpt */
+#recent-posts .recent-post-info .content {
+    color: var(--starry-text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.85;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+
+    overflow: hidden;
+}
+
+/* Article cover */
+#recent-posts .post_cover img {
+    transition: transform 0.45s ease;
+}
+
+#recent-posts .recent-post-item:hover .post_cover img {
+    transform: scale(1.045);
+}
+
+
+/* =========================================================
+   13. Sidebar Author Card
+   ========================================================= */
+
+#aside-content .card-info .avatar-img img {
+    width: 104px;
+    height: 104px;
+    object-fit: cover;
+    border-radius: 50%;
+
+    transition: transform 0.35s ease;
+}
+
+#aside-content .card-info .avatar-img:hover img {
+    transform: scale(1.05);
+}
+
+#aside-content .card-info .author-info-description {
+    color: var(--starry-text-secondary);
+    line-height: 1.8;
+    padding: 0 8px;
+}
+
+#card-info-btn {
+    border-radius: 10px;
+    background: linear-gradient(
+            120deg,
+            #526DEB,
+            #6B80EE
+    );
+}
+
+
+/* =========================================================
+   14. Custom Technology Card
+   ========================================================= */
+
+#card-starry-tech .starry-tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#card-starry-tech .starry-tech-tags span {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 11px;
+
+    color: var(--starry-primary);
+    background: rgba(82, 109, 235, 0.09);
+
+    border: 1px solid rgba(82, 109, 235, 0.13);
+    border-radius: 7px;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+}
+
+#card-starry-tech .starry-tech-tags span:hover {
+    color: white;
+    background: var(--starry-primary);
+    border-color: var(--starry-primary);
+}
+
+
+/* =========================================================
+   15. Sidebar Widget Spacing
+   ========================================================= */
+
+#aside-content .card-widget {
+    margin-bottom: 20px;
+}
+
+#aside-content .item-headline {
+    margin-bottom: 16px;
+}
+
+#aside-content .card-widget .item-headline i {
+    color: var(--starry-primary);
+}
+
+
+/* =========================================================
+   16. Mobile Homepage Optimization
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    #recent-posts .recent-post-info .article-title {
+        font-size: 1.12rem;
+    }
+
+    #recent-posts .recent-post-info .content {
+        font-size: 0.88rem;
+        -webkit-line-clamp: 3;
+    }
+
+    #card-starry-tech .starry-tech-tags {
+        gap: 6px;
+    }
+
+}
+
+/* =========================================================
+   Starry Blog - Iteration 2.3
+   Article List & Reading Experience
+   ========================================================= */
+
+
+/* =========================================================
+   17. Article List - Homepage
+   ========================================================= */
+
+#recent-posts > .recent-post-item {
+    margin-bottom: 24px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* Article information */
+#recent-posts .recent-post-info {
+    padding: 24px 26px;
+    min-width: 0;
+}
+
+/* Article title */
+#recent-posts .recent-post-info .article-title {
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+}
+
+/* Article description */
+#recent-posts .recent-post-info .content {
+    margin-top: 12px;
+    color: var(--starry-text-secondary);
+    line-height: 1.85;
+}
+
+/* Article cover */
+#recent-posts .post_cover {
+    overflow: hidden;
+}
+
+#recent-posts .post_cover img {
+    transition: transform 0.45s ease;
+}
+
+#recent-posts .recent-post-item:hover .post_cover img {
+    transform: scale(1.045);
+}
+
+
+/* =========================================================
+   18. Archive / Category / Tag Article Timeline
+   ========================================================= */
+
+#archive,
+#category,
+#tag {
+    padding: 28px;
+}
+
+/* Page heading */
+#archive .article-sort-title,
+#category .article-sort-title,
+#tag .article-sort-title {
+    color: var(--starry-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Timeline items */
+#archive .article-sort-item:not(.year),
+#category .article-sort-item:not(.year),
+#tag .article-sort-item:not(.year) {
+    margin: 12px 0;
+    padding: 14px 16px;
+
+    background: var(--starry-card-bg);
+
+    border: 1px solid var(--starry-border);
+    border-radius: 12px;
+
+    transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            border-color 0.25s ease;
+}
+
+/* Timeline hover */
+#archive .article-sort-item:not(.year):hover,
+#category .article-sort-item:not(.year):hover,
+#tag .article-sort-item:not(.year):hover {
+    transform: translateX(4px);
+    border-color: var(--starry-primary);
+    box-shadow: var(--starry-shadow);
+}
+
+/* Year heading */
+.article-sort-item.year {
+    color: var(--starry-primary);
+    font-size: 1.45rem;
+    font-weight: 750;
+    margin: 30px 0 16px;
+}
+
+/* Article time */
+.article-sort-item-time {
+    color: var(--starry-text-muted);
+    font-size: 0.82rem;
+    margin-bottom: 7px;
+}
+
+/* Article title */
+.article-sort-item-title {
+    color: var(--starry-text);
+    font-size: 0.98rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.article-sort-item-title:hover {
+    color: var(--starry-primary);
+}
+
+/* Article cover */
+.article-sort-item-img {
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.article-sort-item-img img {
+    transition: transform 0.3s ease;
+}
+
+.article-sort-item:hover .article-sort-item-img img {
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   19. List Pagination
+   ========================================================= */
+
+#pagination:not(.pagination-post) {
+    margin-top: 28px;
+    text-align: center;
+}
+
+#pagination:not(.pagination-post) .page-number,
+#pagination:not(.pagination-post) .extend {
+    min-width: 36px;
+    height: 36px;
+
+    border-radius: 10px;
+
+    transition: all 0.2s ease;
+}
+
+
+/* =========================================================
+   20. Responsive Article Lists
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    #recent-posts > .recent-post-item {
+        margin-bottom: 18px;
+    }
+
+    #recent-posts .recent-post-info {
+        padding: 17px;
+    }
+
+    #archive,
+    #category,
+    #tag {
+        padding: 18px 14px;
+    }
+
+    #archive .article-sort-title,
+    #category .article-sort-title,
+    #tag .article-sort-title {
+        font-size: 1.25rem;
+    }
+
+    #archive .article-sort-item:not(.year),
+    #category .article-sort-item:not(.year),
+    #tag .article-sort-item:not(.year) {
+        padding: 12px;
+    }
+
+    .article-sort-item-title {
+        font-size: 0.9rem;
+    }
+
+}
+
+/* =========================================================
+   21. Post Header
+   ========================================================= */
+
+#post-info {
+    padding: 28px 30px 18px;
+}
+
+/* Post title */
+#post-info .post-title {
+    color: var(--starry-text);
+
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-weight: 750;
+    line-height: 1.45;
+
+    letter-spacing: 0.015em;
+}
+
+/* Post metadata */
+#post-meta {
+    margin-top: 18px;
+
+    color: var(--starry-text-muted);
+    font-size: 0.85rem;
+    line-height: 2;
+}
+
+/* Metadata icons */
+#post-meta .post-meta-icon {
+    color: var(--starry-primary);
+}
+
+/* Metadata links */
+#post-meta a {
+    color: var(--starry-text-secondary);
+}
+
+#post-meta a:hover {
+    color: var(--starry-primary);
+}
+
+
+/* =========================================================
+   22. Article Container
+   ========================================================= */
+
+#article-container {
+    padding: 18px 30px 34px;
+
+    color: var(--starry-text);
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Paragraph */
+#article-container p {
+    margin: 0 0 1.25em;
+    line-height: 1.9;
+}
+
+/* Heading hierarchy */
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6 {
+    color: var(--starry-text);
+    font-weight: 700;
+    line-height: 1.5;
+    scroll-margin-top: 90px;
+}
+
+/* H1 */
+#article-container h1 {
+    font-size: 1.85rem;
+    margin: 2em 0 1em;
+}
+
+/* H2 - Main sections */
+#article-container h2 {
+    position: relative;
+
+    margin: 2.1em 0 1em;
+    padding: 0.15em 0 0.15em 15px;
+
+    font-size: 1.5rem;
+
+    border-left: 4px solid var(--starry-primary);
+}
+
+/* H3 */
+#article-container h3 {
+    font-size: 1.25rem;
+    margin: 1.8em 0 0.85em;
+}
+
+/* H4 */
+#article-container h4 {
+    font-size: 1.08rem;
+    margin: 1.5em 0 0.75em;
+}
+
+/* Heading anchor */
+#article-container .headerlink {
+    color: var(--starry-primary);
+}
+
+
+/* =========================================================
+   23. Links and Inline Code
+   ========================================================= */
+
+/* Links */
+#article-container a:not(.headerlink) {
+    color: var(--starry-primary);
+    text-decoration: none;
+
+    border-bottom: 1px solid rgba(82, 109, 235, 0.25);
+
+    transition: all 0.2s ease;
+}
+
+#article-container a:not(.headerlink):hover {
+    color: var(--starry-primary-hover);
+    border-bottom-color: var(--starry-primary);
+}
+
+/* Inline code */
+#article-container :not(pre) > code {
+    margin: 0 3px;
+    padding: 3px 7px;
+
+    color: #B45309;
+    background: rgba(245, 158, 11, 0.10);
+
+    border: 1px solid rgba(245, 158, 11, 0.12);
+    border-radius: 5px;
+
+    font-size: 0.9em;
+    word-break: break-word;
+}
+
+html[data-theme="dark"] #article-container :not(pre) > code {
+    color: #FBBF24;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+
+/* =========================================================
+   24. Blockquote
+   ========================================================= */
+
+#article-container blockquote {
+    margin: 1.4em 0;
+    padding: 15px 20px;
+
+    color: var(--starry-text-secondary);
+    background: rgba(82, 109, 235, 0.065);
+
+    border-left: 4px solid var(--starry-primary);
+    border-radius: 0 10px 10px 0;
+}
+
+#article-container blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   25. Lists
+   ========================================================= */
+
+#article-container ul,
+#article-container ol {
+    padding-left: 1.8em;
+    margin: 0.8em 0 1.3em;
+}
+
+#article-container li {
+    margin: 0.4em 0;
+    line-height: 1.85;
+}
+
+#article-container li::marker {
+    color: var(--starry-primary);
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   26. Images
+   ========================================================= */
+
+#article-container img {
+    display: block;
+
+    max-width: 100%;
+    height: auto;
+
+    margin: 1.5em auto;
+
+    border-radius: 12px;
+
+    box-shadow:
+            0 5px 20px rgba(35, 52, 82, 0.08);
+}
+
+/* Image caption spacing */
+#article-container figure {
+    margin: 1.6em 0;
+}
+
+
+/* =========================================================
+   27. Code Blocks
+   ========================================================= */
+
+#article-container figure.highlight,
+#article-container .highlight {
+    max-width: 100%;
+
+    margin: 1.4em 0 1.8em;
+
+    border-radius: 12px;
+
+    box-shadow:
+            0 5px 20px rgba(35, 52, 82, 0.07);
+}
+
+/* Keep long code horizontally scrollable */
+#article-container .highlight {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+#article-container .highlight pre {
+    max-width: 100%;
+    white-space: pre;
+}
+
+/* Code font */
+#article-container .highlight code,
+#article-container .highlight pre {
+    font-family:
+            "JetBrains Mono",
+            "Cascadia Code",
+            Consolas,
+            monospace;
+
+    font-size: 0.88rem;
+    line-height: 1.75;
+}
+
+
+/* =========================================================
+   28. Tables
+   ========================================================= */
+
+#article-container .table-wrap {
+    max-width: 100%;
+
+    margin: 1.5em 0;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+
+    border: 1px solid var(--starry-border);
+    border-radius: 10px;
+}
+
+#article-container table {
+    width: 100%;
+    margin: 0;
+
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+#article-container th {
+    color: var(--starry-text);
+    background: rgba(82, 109, 235, 0.09);
+    font-weight: 700;
+}
+
+#article-container th,
+#article-container td {
+    padding: 12px 15px;
+    border: 1px solid var(--starry-border);
+}
+
+#article-container tr {
+    transition: background 0.2s ease;
+}
+
+#article-container tbody tr:hover {
+    background: rgba(82, 109, 235, 0.045);
+}
+
+
+/* =========================================================
+   29. Horizontal Divider
+   ========================================================= */
+
+#article-container hr {
+    margin: 2.2em 0;
+    border: 0;
+    border-top: 1px solid var(--starry-border);
+}
+
+
+/* =========================================================
+   30. Article Responsive
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    #post-info {
+        padding: 20px 18px 14px;
+    }
+
+    #post-info .post-title {
+        font-size: 1.55rem;
+    }
+
+    #post-meta {
+        font-size: 0.78rem;
+    }
+
+    #article-container {
+        padding: 14px 18px 25px;
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    #article-container h1 {
+        font-size: 1.55rem;
+    }
+
+    #article-container h2 {
+        font-size: 1.3rem;
+        padding-left: 11px;
+    }
+
+    #article-container h3 {
+        font-size: 1.12rem;
+    }
+
+    #article-container th,
+    #article-container td {
+        padding: 9px 11px;
+        white-space: nowrap;
+    }
+
+    #article-container .highlight code,
+    #article-container .highlight pre {
+        font-size: 0.8rem;
+    }
+
+}
+
+/* =========================================================
+   31. Table of Contents
+   ========================================================= */
+
+#aside-content #card-toc {
+    border-radius: 16px;
+}
+
+#aside-content #card-toc .item-headline {
+    color: var(--starry-text);
+    font-weight: 700;
+}
+
+#card-toc .toc-content {
+    max-height: 58vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+}
+
+#card-toc .toc-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+#card-toc .toc-content::-webkit-scrollbar-thumb {
+    background: var(--starry-border);
+    border-radius: 10px;
+}
+
+#card-toc .toc-link {
+    display: block;
+
+    padding: 5px 9px;
+    margin: 3px 0;
+
+    border-radius: 7px;
+
+    color: var(--starry-text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.65;
+
+    transition:
+            color 0.2s ease,
+            background 0.2s ease;
+}
+
+#card-toc .toc-link:hover,
+#card-toc .toc-link.active {
+    color: var(--starry-primary);
+    background: rgba(82, 109, 235, 0.09);
+}
+
+@media screen and (max-width: 768px) {
+
+    #card-toc .toc-content {
+        max-height: 55vh;
+    }
+
+}
+
+/* =========================================================
+   32. Copyright Box
+   ========================================================= */
+
+#post .post-copyright {
+    margin: 32px 30px 18px;
+    padding: 18px 20px;
+
+    border: 1px solid var(--starry-border);
+    border-radius: 12px;
+
+    background: rgba(82, 109, 235, 0.035);
+    box-shadow: none;
+}
+
+#post .post-copyright .post-copyright-meta {
+    color: var(--starry-primary);
+    font-weight: 700;
+}
+
+#post .post-copyright .post-copyright-info {
+    color: var(--starry-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+#post .post-copyright a {
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 768px) {
+
+    #post .post-copyright {
+        margin: 22px 16px 14px;
+        padding: 14px;
+    }
+
+}
+
+/* =========================================================
+   33. Article Tags and Share
+   ========================================================= */
+
+#post .tag_share {
+    margin: 20px 30px 25px;
+}
+
+#post .post-meta__tags {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 12px;
+    margin: 5px 7px 5px 0;
+
+    border: 1px solid rgba(82, 109, 235, 0.25);
+    border-radius: 8px;
+
+    color: var(--starry-primary);
+    background: rgba(82, 109, 235, 0.055);
+
+    font-size: 0.83rem;
+
+    transition: all 0.2s ease;
+}
+
+#post .post-meta__tags:hover {
+    color: #FFFFFF;
+    background: var(--starry-primary);
+    border-color: var(--starry-primary);
+}
+
+@media screen and (max-width: 768px) {
+
+    #post .tag_share {
+        margin: 18px 16px;
+    }
+
+}
+
+/* =========================================================
+   34. Previous / Next Article
+   ========================================================= */
+
+#pagination.pagination-post {
+    display: grid;
+
+    grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin: 30px;
+}
+
+#pagination.pagination-post .pagination-related {
+    position: relative;
+
+    min-width: 0;
+    min-height: 115px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--starry-border);
+    border-radius: 13px;
+
+    box-shadow: var(--starry-shadow);
+
+    transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+}
+
+#pagination.pagination-post .pagination-related:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--starry-shadow-hover);
+}
+
+#pagination.pagination-post .pagination-related .info {
+    padding: 16px;
+}
+
+#pagination.pagination-post .pagination-related .info-1 {
+    font-size: 0.82rem;
+    color: var(--starry-text-secondary);
+}
+
+#pagination.pagination-post .pagination-related .info-item-2 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+@media screen and (max-width: 768px) {
+
+    #pagination.pagination-post {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 20px 16px;
+    }
+
+}
+
+
+/* =========================================================
+   35. Related Posts
+   ========================================================= */
+
+#post .relatedPosts {
+    margin: 32px 30px;
+}
+
+#post .relatedPosts .headline {
+    margin-bottom: 18px;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+
+    color: var(--starry-text);
+}
+
+#post .relatedPosts-list {
+    gap: 15px;
+}
+
+#post .relatedPosts-list > div {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+#post .relatedPosts-list > div > a {
+    transition: transform 0.25s ease;
+}
+
+#post .relatedPosts-list > div:hover > a {
+    transform: translateY(-3px);
+}
+
+#post .relatedPosts-list .content {
+    padding: 12px;
+}
+
+#post .relatedPosts-list .title {
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+@media screen and (max-width: 768px) {
+
+    #post .relatedPosts {
+        margin: 25px 16px;
+    }
+
+    #post .relatedPosts .headline {
+        font-size: 1.1rem;
+    }
+
+}
+
+/* =========================================================
+   Starry Blog - Iteration 2.4
+   Categories / Tags / Archives
+   ========================================================= */
+
+
+/* =========================================================
+   36. Taxonomy Page Base
+   ========================================================= */
+
+/* Categories and tags overview */
+#page .category-lists,
+#page .tag-cloud-list {
+    padding: 12px 4px 24px;
+}
+
+/* Page title */
+#page > .page-title {
+    margin-bottom: 22px;
+    color: var(--starry-text);
+    font-size: 1.65rem;
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   37. Categories Overview
+   ========================================================= */
+
+#page .category-lists > .category-list {
+    display: grid;
+    grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+/* Category card */
+#page .category-lists > .category-list > .category-list-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 76px;
+
+    margin: 0;
+    padding: 17px 19px;
+
+    background: var(--starry-card-bg);
+
+    border: 1px solid var(--starry-border);
+    border-radius: 14px;
+
+    box-shadow: var(--starry-shadow);
+
+    list-style: none;
+
+    transition:
+            transform 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;
+}
+
+/* Hover */
+#page .category-lists > .category-list > .category-list-item:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--starry-primary);
+
+    box-shadow: var(--starry-shadow-hover);
+}
+
+/* Category link */
+#page .category-lists .category-list-link {
+    min-width: 0;
+
+    color: var(--starry-text);
+
+    font-size: 1rem;
+    font-weight: 650;
+
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
+}
+
+#page .category-lists .category-list-link:hover {
+    color: var(--starry-primary);
+}
+
+/* Category count */
+#page .category-lists .category-list-count {
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 28px;
+    height: 25px;
+
+    margin-left: 10px;
+    padding: 0 8px;
+
+    color: var(--starry-primary);
+
+    background: rgba(82, 109, 235, 0.10);
+
+    border-radius: 8px;
+
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+/* Nested categories */
+#page .category-lists .category-list-item > .category-list {
+    display: block;
+
+    margin: 10px 0 0;
+    padding: 8px 0 0 13px;
+
+    border-left: 2px solid var(--starry-border);
+}
+
+#page .category-lists .category-list-item
+> .category-list > .category-list-item {
+    display: block;
+
+    min-height: auto;
+
+    margin: 5px 0;
+    padding: 5px 0;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+#page .category-lists .category-list-item
+> .category-list > .category-list-item:hover {
+    transform: none;
+}
+
+#page .category-lists .category-list-item
+> .category-list > .category-list-item .category-list-count {
+    min-width: 23px;
+    height: 21px;
+}
+
+
+/* =========================================================
+   38. Tags Overview
+   ========================================================= */
+
+#page .tag-cloud-list {
+    display: flex;
+
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 11px;
+
+    text-align: center;
+}
+
+/* Tag pill */
+#page .tag-cloud-list a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 36px;
+
+    margin: 0 !important;
+    padding: 7px 15px;
+
+    color: var(--starry-primary) !important;
+
+    background: rgba(82, 109, 235, 0.07);
+
+    border: 1px solid rgba(82, 109, 235, 0.16);
+    border-radius: 999px;
+
+    font-size: 0.92rem !important;
+    font-weight: 550;
+
+    text-decoration: none !important;
+
+    transition:
+            color 0.22s ease,
+            background 0.22s ease,
+            border-color 0.22s ease,
+            transform 0.22s ease,
+            box-shadow 0.22s ease;
+}
+
+/* Tag hover */
+#page .tag-cloud-list a:hover {
+    color: #FFFFFF !important;
+
+    background: var(--starry-primary);
+    border-color: var(--starry-primary);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+            0 5px 15px rgba(82, 109, 235, 0.20);
+}
+
+
+/* =========================================================
+   39. Archive Page
+   ========================================================= */
+
+#archive {
+    padding: 28px;
+}
+
+/* Archive heading */
+#archive .article-sort-title {
+    margin-bottom: 27px;
+
+    color: var(--starry-text);
+
+    font-size: 1.55rem;
+    font-weight: 750;
+}
+
+/* Timeline year */
+#archive .article-sort-item.year {
+    position: relative;
+
+    margin: 30px 0 16px;
+    padding: 5px 0;
+
+    color: var(--starry-primary);
+
+    font-size: 1.5rem;
+    font-weight: 750;
+}
+
+/* First year spacing */
+#archive .article-sort-item.year:first-child {
+    margin-top: 0;
+}
+
+/* Archive item */
+#archive .article-sort-item:not(.year) {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    margin: 11px 0;
+    padding: 13px 15px;
+
+    background: var(--starry-card-bg);
+
+    border: 1px solid var(--starry-border);
+    border-radius: 12px;
+
+    transition:
+            transform 0.22s ease,
+            border-color 0.22s ease,
+            box-shadow 0.22s ease;
+}
+
+/* Archive card hover */
+#archive .article-sort-item:not(.year):hover {
+    transform: translateX(4px);
+
+    border-color: var(--starry-primary);
+
+    box-shadow: var(--starry-shadow);
+}
+
+/* Archive item info */
+#archive .article-sort-item-info {
+    min-width: 0;
+    flex: 1;
+}
+
+/* Archive date */
+#archive .article-sort-item-time {
+    color: var(--starry-text-muted);
+
+    font-size: 0.8rem;
+}
+
+/* Archive title */
+#archive .article-sort-item-title {
+    display: block;
+
+    color: var(--starry-text);
+
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
+}
+
+#archive .article-sort-item-title:hover {
+    color: var(--starry-primary);
+}
+
+/* Archive cover */
+#archive .article-sort-item-img {
+    flex-shrink: 0;
+
+    width: 82px;
+    height: 64px;
+
+    overflow: hidden;
+
+    border-radius: 9px;
+}
+
+#archive .article-sort-item-img img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.3s ease;
+}
+
+#archive .article-sort-item:not(.year):hover
+.article-sort-item-img img {
+    transform: scale(1.06);
+}
+
+
+/* =========================================================
+   40. Category / Tag Detail Timeline
+   ========================================================= */
+
+#category .article-sort,
+#tag .article-sort {
+    margin-top: 20px;
+}
+
+#category .article-sort-title,
+#tag .article-sort-title {
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid var(--starry-border);
+}
+
+#category .article-sort-item.year,
+#tag .article-sort-item.year {
+    color: var(--starry-primary);
+    font-size: 1.35rem;
+    font-weight: 750;
+}
+
+#category .article-sort-item:not(.year),
+#tag .article-sort-item:not(.year) {
+    border-radius: 12px;
+}
+
+
+/* =========================================================
+   41. Taxonomy / Archive Responsive
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    #page .category-lists,
+    #page .tag-cloud-list {
+        padding: 8px 0 18px;
+    }
+
+    #page .category-lists > .category-list {
+        grid-template-columns:
+      repeat(1, minmax(0, 1fr));
+
+        gap: 11px;
+    }
+
+    #page .category-lists > .category-list > .category-list-item {
+        min-height: 63px;
+        padding: 14px 15px;
+    }
+
+    #page .category-lists .category-list-link {
+        font-size: 0.94rem;
+    }
+
+    #page .tag-cloud-list {
+        gap: 8px;
+    }
+
+    #page .tag-cloud-list a {
+        min-height: 33px;
+        padding: 6px 12px;
+        font-size: 0.84rem !important;
+    }
+
+    #archive {
+        padding: 19px 15px;
+    }
+
+    #archive .article-sort-title {
+        font-size: 1.3rem;
+    }
+
+    #archive .article-sort-item:not(.year) {
+        gap: 10px;
+        padding: 11px;
+    }
+
+    #archive .article-sort-item-img {
+        width: 65px;
+        height: 53px;
+    }
+
+    #archive .article-sort-item-title {
+        font-size: 0.88rem;
+    }
+
+    #category,
+    #tag {
+        padding: 20px 15px;
+    }
+
+}
+
+/* =========================================================
+   Starry Blog - Iteration 2.5
+   About / Friend Links / Projects
+   ========================================================= */
+
+
+/* =========================================================
+   42. Standalone Page Base
+   ========================================================= */
+
+#page .starry-about-page,
+#page .starry-project-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 8px 35px;
+}
+
+#page .starry-page-eyebrow {
+    margin-bottom: 13px;
+
+    color: var(--starry-primary);
+
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+}
+
+
+/* =========================================================
+   43. About Hero
+   ========================================================= */
+
+.starry-about-hero {
+    display: flex;
+    align-items: center;
+
+    gap: 32px;
+
+    padding: 35px 38px;
+    margin-bottom: 38px;
+
+    border: 1px solid var(--starry-border);
+    border-radius: 20px;
+
+    background:
+            radial-gradient(
+                    circle at 85% 15%,
+                    rgba(82, 109, 235, 0.12),
+                    transparent 35%
+            ),
+            var(--starry-card-bg);
+
+    box-shadow: var(--starry-shadow);
+}
+
+.starry-about-avatar {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 116px;
+    height: 116px;
+
+    color: #FFFFFF;
+
+    background:
+            linear-gradient(
+                    135deg,
+                    #526DEB,
+                    #263F8C
+            );
+
+    border-radius: 50%;
+
+    font-size: 3rem;
+    font-weight: 750;
+
+    box-shadow:
+            0 10px 28px rgba(82, 109, 235, 0.25);
+}
+
+.starry-about-intro {
+    min-width: 0;
+    flex: 1;
+}
+
+.starry-about-intro h1 {
+    margin: 0 0 10px !important;
+
+    color: var(--starry-text);
+
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 750;
+}
+
+.starry-about-slogan {
+    margin: 0 0 13px !important;
+
+    color: var(--starry-primary);
+
+    font-size: 1.04rem;
+    font-weight: 600;
+}
+
+.starry-about-description {
+    margin: 0 0 16px !important;
+
+    color: var(--starry-text-secondary);
+
+    font-size: 0.94rem;
+    line-height: 1.9;
+}
+
+.starry-about-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.starry-about-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 15px;
+
+    color: #FFFFFF !important;
+
+    background: var(--starry-primary);
+
+    border: 1px solid var(--starry-primary) !important;
+    border-radius: 9px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition: all 0.22s ease;
+}
+
+.starry-about-social a:hover {
+    color: #FFFFFF !important;
+    background: var(--starry-primary-hover);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   44. About Sections
+   ========================================================= */
+
+.starry-about-section {
+    margin: 0 0 36px;
+}
+
+.starry-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 19px;
+}
+
+.starry-section-heading > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    color: var(--starry-primary);
+
+    background: rgba(82, 109, 235, 0.10);
+
+    border-radius: 10px;
+
+    font-size: 0.8rem;
+    font-weight: 750;
+}
+
+#page .starry-section-heading h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    color: var(--starry-text);
+
+    border: 0 !important;
+
+    font-size: 1.35rem;
+    font-weight: 750;
+}
+
+.starry-about-card {
+    padding: 24px 26px;
+
+    background: var(--starry-card-bg);
+
+    border: 1px solid var(--starry-border);
+    border-radius: 16px;
+
+    box-shadow: var(--starry-shadow);
+}
+
+.starry-about-card p {
+    color: var(--starry-text-secondary);
+    line-height: 1.9;
+}
+
+.starry-about-card p:last-child {
+    margin-bottom: 0 !important;
+}
+
+
+/* =========================================================
+   45. About Technology Cards
+   ========================================================= */
+
+.starry-about-grid {
+    display: grid;
+
+    grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+    gap: 17px;
+}
+
+.starry-about-grid .starry-about-card {
+    min-width: 0;
+
+    transition:
+            transform 0.24s ease,
+            box-shadow 0.24s ease,
+            border-color 0.24s ease;
+}
+
+.starry-about-grid .starry-about-card:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(82, 109, 235, 0.48);
+
+    box-shadow: var(--starry-shadow-hover);
+}
+
+.starry-about-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    margin-bottom: 14px;
+
+    color: var(--starry-primary);
+
+    background: rgba(82, 109, 235, 0.10);
+
+    border-radius: 12px;
+
+    font-size: 1.15rem;
+}
+
+.starry-about-grid .starry-about-card h3 {
+    margin: 0 0 10px !important;
+
+    color: var(--starry-text);
+
+    font-size: 1.07rem;
+    font-weight: 700;
+}
+
+.starry-about-grid .starry-about-card p {
+    min-height: 55px;
+
+    margin-bottom: 17px;
+
+    font-size: 0.9rem;
+}
+
+.starry-skill-tags,
+.starry-site-tech,
+.starry-project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.starry-skill-tags span,
+.starry-site-tech span,
+.starry-project-tech span {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    color: var(--starry-primary);
+
+    background: rgba(82, 109, 235, 0.08);
+
+    border: 1px solid rgba(82, 109, 235, 0.13);
+    border-radius: 7px;
+
+    font-size: 0.77rem;
+    font-weight: 550;
+}
+
+
+/* =========================================================
+   46. Writing Content List
+   ========================================================= */
+
+.starry-writing-list {
+    display: grid;
+    grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+    gap: 23px;
+}
+
+.starry-writing-list > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    min-width: 0;
+}
+
+.starry-writing-list > div > i {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+
+    color: var(--starry-primary);
+
+    background: rgba(82, 109, 235, 0.09);
+
+    border-radius: 10px;
+}
+
+.starry-writing-list h3 {
+    margin: 0 0 6px !important;
+
+    color: var(--starry-text);
+
+    font-size: 0.96rem;
+}
+
+.starry-writing-list p {
+    margin: 0 !important;
+
+    font-size: 0.84rem;
+}
+
+
+/* =========================================================
+   47. About Site Info
+   ========================================================= */
+
+.starry-site-info {
+    position: relative;
+}
+
+.starry-site-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 22px;
+
+    color: var(--starry-primary) !important;
+
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   48. Friend Links Page
+   Native Butterfly Link Page Structure
+   ========================================================= */
+
+#page.type-link .flink {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+#page.type-link .flink > h2 {
+    margin: 30px 0 12px;
+
+    color: var(--starry-text);
+
+    font-size: 1.3rem;
+    font-weight: 750;
+}
+
+#page.type-link .flink-desc {
+    margin: 0 0 20px;
+
+    color: var(--starry-text-secondary);
+
+    line-height: 1.8;
+}
+
+/* Native link card grid */
+#page.type-link .flink-list {
+    display: grid;
+
+    grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+    gap: 17px;
+
+    margin: 20px 0 30px;
+}
+
+#page.type-link .flink-list-item {
+    min-width: 0;
+    min-height: 100px;
+
+    margin: 0;
+    padding: 18px;
+
+    overflow: hidden;
+
+    background: var(--starry-card-bg);
+
+    border: 1px solid var(--starry-border);
+    border-radius: 15px;
+
+    box-shadow: var(--starry-shadow);
+
+    transition:
+            transform 0.23s ease,
+            box-shadow 0.23s ease,
+            border-color 0.23s ease;
+}
+
+#page.type-link .flink-list-item:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(82, 109, 235, 0.5);
+
+    box-shadow: var(--starry-shadow-hover);
+}
+
+#page.type-link .flink-list-item > a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+    height: 100%;
+
+    color: var(--starry-text) !important;
+    text-decoration: none !important;
+}
+
+#page.type-link .flink-item-icon {
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 52px;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    border-radius: 13px;
+}
+
+#page.type-link .flink-item-icon img {
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    object-fit: cover;
+
+    transition: transform 0.3s ease;
+}
+
+#page.type-link .flink-list-item:hover
+.flink-item-icon img {
+    transform: scale(1.08);
+}
+
+#page.type-link .flink-item-name {
+    margin: 0 0 6px;
+
+    color: var(--starry-text);
+
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+#page.type-link .flink-item-desc {
+    display: -webkit-box;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow: hidden;
+
+    color: var(--starry-text-secondary);
+
+    font-size: 0.8rem;
+    line-height: 1.6;
+
+    white-space: normal;
+}
+
+
+/* =========================================================
+   49. Friend Page Intro and Notice
+   ========================================================= */
+
+.starry-friend-intro {
+    padding: 23px 25px;
+    margin: 0 0 27px;
+
+    background:
+            radial-gradient(
+                    circle at 90% 10%,
+                    rgba(82, 109, 235, 0.12),
+                    transparent 38%
+            ),
+            var(--starry-card-bg);
+
+    border: 1px solid var(--starry-border);
+    border-radius: 16px;
+}
+
+.starry-friend-intro h2 {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+
+    color: var(--starry-text);
+
+    font-size: 1.35rem;
+    border: 0 !important;
+}
+
+.starry-friend-intro p {
+    margin: 0 !important;
+
+    color: var(--starry-text-secondary);
+    line-height: 1.85;
+}
+
+.starry-friend-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    padding: 22px 24px;
+    margin-top: 28px;
+
+    background: rgba(82, 109, 235, 0.055);
+
+    border: 1px solid rgba(82, 109, 235, 0.16);
+    border-radius: 15px;
+}
+
+.starry-friend-notice-icon {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--starry-primary);
+
+    background: rgba(82, 109, 235, 0.12);
+
+    border-radius: 12px;
+}
+
+.starry-friend-notice h3 {
+    margin: 0 0 9px !important;
+
+    color: var(--starry-text);
+
+    font-size: 1rem;
+}
+
+.starry-friend-notice p {
+    color: var(--starry-text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.8;
+}
+
+.starry-friend-notice a {
+    color: var(--starry-primary) !important;
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   50. Projects Page Intro
+   ========================================================= */
+
+.starry-project-intro {
+    padding: 12px 3px 30px;
+}
+
+.starry-project-intro h2 {
+    margin: 0 0 13px !important;
+    padding: 0 !important;
+
+    color: var(--starry-text);
+
+    border: 0 !important;
+
+    font-size: clamp(1.45rem, 3vw, 1.85rem);
+    font-weight: 750;
+}
+
+.starry-project-intro p {
+    max-width: 760px;
+
+    margin: 0 !important;
+
+    color: var(--starry-text-secondary);
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   51. Project Cards
+   ========================================================= */
+
+.starry-project-grid {
+    display: grid;
+
+    grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.starry-project-card {
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: var(--starry-card-bg);
+
+    border: 1px solid var(--starry-border);
+    border-radius: 17px;
+
+    box-shadow: var(--starry-shadow);
+
+    transition:
+            transform 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;
+}
+
+.starry-project-card:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(82, 109, 235, 0.5);
+
+    box-shadow: var(--starry-shadow-hover);
+}
+
+/* Project visual placeholder */
+.starry-project-visual {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 205px;
+
+    overflow: hidden;
+
+    color: #FFFFFF;
+
+    background:
+            radial-gradient(
+                    circle at 20% 20%,
+                    rgba(113, 146, 255, 0.4),
+                    transparent 35%
+            ),
+            linear-gradient(
+                    130deg,
+                    #15294B,
+                    #354C87 60%,
+                    #536DEB
+            );
+}
+
+.starry-project-visual::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+            radial-gradient(
+                    rgba(255, 255, 255, 0.35) 0.8px,
+                    transparent 1px
+            );
+
+    background-size: 25px 25px;
+
+    opacity: 0.16;
+}
+
+.starry-project-label,
+.starry-project-logo,
+.starry-project-visual-name,
+.starry-project-visual-desc {
+    position: relative;
+    z-index: 1;
+}
+
+.starry-project-label {
+    position: absolute;
+
+    top: 17px;
+    left: 19px;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.starry-project-logo {
+    margin-bottom: 12px;
+    font-size: 2.7rem;
+}
+
+.starry-project-visual-name {
+    font-size: 1.45rem;
+    font-weight: 750;
+}
+
+.starry-project-visual-desc {
+    margin-top: 7px;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+}
+
+
+/* Project content */
+.starry-project-content {
+    padding: 22px 23px 23px;
+}
+
+.starry-project-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 13px;
+
+    color: var(--starry-text-muted);
+    font-size: 0.76rem;
+}
+
+.starry-project-status {
+    color: #0D9488;
+    font-weight: 650;
+}
+
+.starry-project-status i {
+    margin-right: 5px;
+    font-size: 0.55rem;
+}
+
+.starry-project-content h3 {
+    margin: 0 0 12px !important;
+
+    color: var(--starry-text);
+
+    font-size: 1.25rem;
+    font-weight: 750;
+}
+
+.starry-project-content p {
+    min-height: 75px;
+
+    color: var(--starry-text-secondary);
+
+    font-size: 0.88rem;
+    line-height: 1.85;
+}
+
+.starry-project-tech {
+    margin: 16px 0 22px;
+}
+
+.starry-project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--starry-border);
+}
+
+.starry-project-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    color: var(--starry-primary) !important;
+
+    background: rgba(82, 109, 235, 0.07);
+
+    border: 1px solid rgba(82, 109, 235, 0.14) !important;
+    border-radius: 8px;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.starry-project-actions a:hover {
+    color: #FFFFFF !important;
+
+    background: var(--starry-primary);
+    border-color: var(--starry-primary) !important;
+}
+
+
+/* =========================================================
+   52. More Projects
+   ========================================================= */
+
+.starry-project-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 38px 25px;
+    margin-top: 28px;
+
+    text-align: center;
+
+    background: var(--starry-card-bg);
+
+    border: 1px dashed var(--starry-border);
+    border-radius: 16px;
+}
+
+.starry-project-more-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 47px;
+    height: 47px;
+
+    margin-bottom: 15px;
+
+    color: var(--starry-primary);
+
+    background: rgba(82, 109, 235, 0.09);
+
+    border-radius: 13px;
+
+    font-size: 1.2rem;
+}
+
+.starry-project-more h3 {
+    margin: 0 0 9px !important;
+
+    color: var(--starry-text);
+
+    font-size: 1rem;
+}
+
+.starry-project-more p {
+    max-width: 530px;
+
+    margin: 0 !important;
+
+    color: var(--starry-text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   53. Responsive - About / Links / Projects
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    #page .starry-about-page,
+    #page .starry-project-page {
+        padding: 5px 0 25px;
+    }
+
+    .starry-about-hero {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 20px;
+
+        padding: 25px 20px;
+        margin-bottom: 28px;
+    }
+
+    .starry-about-avatar {
+        width: 85px;
+        height: 85px;
+
+        font-size: 2.3rem;
+    }
+
+    .starry-about-intro h1 {
+        font-size: 1.65rem;
+    }
+
+    .starry-about-section {
+        margin-bottom: 28px;
+    }
+
+    .starry-about-card {
+        padding: 19px 17px;
+    }
+
+    .starry-about-grid {
+        grid-template-columns:
+      minmax(0, 1fr);
+
+        gap: 13px;
+    }
+
+    .starry-about-grid .starry-about-card p {
+        min-height: 0;
+    }
+
+    .starry-writing-list {
+        grid-template-columns:
+      minmax(0, 1fr);
+
+        gap: 19px;
+    }
+
+    #page.type-link .flink-list {
+        grid-template-columns:
+      minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    .starry-friend-intro {
+        padding: 19px;
+    }
+
+    .starry-friend-notice {
+        padding: 17px;
+        gap: 12px;
+    }
+
+    .starry-project-grid {
+        grid-template-columns:
+      minmax(0, 1fr);
+
+        gap: 17px;
+    }
+
+    .starry-project-visual {
+        min-height: 175px;
+    }
+
+    .starry-project-content {
+        padding: 19px;
+    }
+
+    .starry-project-content p {
+        min-height: 0;
+    }
+
+    .starry-project-more {
+        padding: 30px 19px;
+    }
+
+}
+
+/* =========================================================
+   Starry Blog - Post Header Refinement
+   ========================================================= */
+
+/* 文章详情页标题 */
+#page-header.post-bg #post-info .post-title {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 12px rgba(15, 30, 65, 0.2);
+}
+
+/* 文章元信息 */
+#page-header.post-bg #post-meta {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* 元信息链接 */
+#page-header.post-bg #post-meta a {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* 元信息图标 */
+#page-header.post-bg #post-meta .post-meta-icon {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* 文章正文第一个一级标题 */
+#article-container > h1:first-child {
+    margin-top: 0.6em !important;
+}
+
+/* =========================================================
+   Starry Blog - Iteration 2.6
+   Global Responsive Refinement
+   ========================================================= */
+
+
+/* =========================================================
+   54. Global Layout Safety
+   ========================================================= */
+
+#body-wrap,
+#content-inner,
+#content-inner.layout,
+#page,
+#post,
+#article-container,
+.starry-about-page,
+.starry-project-page {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Images and media */
+#article-container img,
+.starry-about-page img,
+.starry-project-page img,
+.flink img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Long content */
+#article-container {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+/* Long URLs and technical identifiers */
+#article-container a,
+#article-container td,
+#article-container th,
+.starry-about-page p,
+.starry-project-page p {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   55. Horizontal Overflow Protection
+   ========================================================= */
+
+/* Code blocks */
+#article-container .highlight,
+#article-container figure.highlight {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Preserve original code formatting */
+#article-container .highlight pre,
+#article-container .highlight code {
+    white-space: pre;
+}
+
+/* Tables */
+#article-container .table-wrap {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+#article-container table {
+    max-width: 100%;
+}
+
+/* Mathematical formulas */
+#article-container .katex-display,
+#article-container mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Mermaid diagrams */
+#article-container .mermaid {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Embedded media */
+#article-container iframe,
+#article-container video {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   56. Responsive Images
+   ========================================================= */
+
+#article-container img,
+#page .flink img {
+    object-fit: contain;
+}
+
+#article-container figure {
+    max-width: 100%;
+}
+
+#article-container figure img {
+    height: auto;
+}
+
+
+/* =========================================================
+   57. Tablet Layout
+   769px - 1024px
+   ========================================================= */
+
+@media screen and (min-width: 769px)
+and (max-width: 1024px) {
+
+    /* About page */
+    #page .starry-about-page,
+    #page .starry-project-page {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .starry-about-hero {
+        gap: 22px;
+        padding: 27px;
+    }
+
+    .starry-about-avatar {
+        width: 96px;
+        height: 96px;
+    }
+
+    .starry-about-grid {
+        grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    }
+
+    .starry-writing-list {
+        grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    }
+
+    /* Projects */
+    .starry-project-grid {
+        grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .starry-project-content {
+        padding: 18px;
+    }
+
+    /* Friend links */
+    .flink .flink-list {
+        grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    }
+
+    /* Article content */
+    #article-container {
+        font-size: 15.5px;
+    }
+
+    #post-info {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+}
+
+
+/* =========================================================
+   58. Mobile Layout
+   <= 768px
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* -----------------------------------------
+       General page spacing
+       ----------------------------------------- */
+
+    #page,
+    #post,
+    #archive,
+    #category,
+    #tag {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* -----------------------------------------
+       Homepage
+       ----------------------------------------- */
+
+    #recent-posts {
+        min-width: 0;
+    }
+
+    #recent-posts > .recent-post-item {
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    #recent-posts .recent-post-info {
+        min-width: 0;
+    }
+
+    #recent-posts .recent-post-info .article-title {
+        overflow-wrap: anywhere;
+    }
+
+    #recent-posts .post_cover {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    #recent-posts .post_cover img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* -----------------------------------------
+       Article
+       ----------------------------------------- */
+
+    #article-container {
+        min-width: 0;
+        max-width: 100%;
+
+        padding-left: 16px;
+        padding-right: 16px;
+
+        font-size: 15px;
+    }
+
+    #article-container img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    #article-container pre {
+        max-width: 100%;
+    }
+
+    /* Code block toolbar */
+    #article-container .highlight-tools {
+        max-width: 100%;
+    }
+
+    /* Tables */
+    #article-container .table-wrap {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    /* -----------------------------------------
+       TOC
+       ----------------------------------------- */
+
+    #card-toc {
+        max-width: 100%;
+    }
+
+    #card-toc .toc-content {
+        max-width: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* -----------------------------------------
+       Standalone pages
+       ----------------------------------------- */
+
+    .starry-about-page,
+    .starry-project-page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .starry-about-grid,
+    .starry-writing-list,
+    .starry-project-grid {
+        grid-template-columns:
+      minmax(0, 1fr);
+    }
+
+    /* Friend links */
+    .flink {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .flink .flink-list {
+        grid-template-columns:
+      minmax(0, 1fr);
+    }
+
+    .flink .flink-list-item {
+        min-width: 0;
+    }
+
+    .flink .flink-item-name,
+    .flink .flink-item-desc {
+        overflow-wrap: anywhere;
+    }
+
+    /* -----------------------------------------
+       Archive
+       ----------------------------------------- */
+
+    #archive .article-sort-item:not(.year) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    #archive .article-sort-item-info {
+        min-width: 0;
+    }
+
+    /* -----------------------------------------
+       Pagination and related posts
+       ----------------------------------------- */
+
+    #pagination.pagination-post {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    #post .relatedPosts {
+        min-width: 0;
+    }
+
+}
+
+
+/* =========================================================
+   59. Small Mobile
+   <= 480px
+   ========================================================= */
+
+@media screen and (max-width: 480px) {
+
+    /* Page title */
+    #page .page-title {
+        font-size: 1.35rem;
+    }
+
+    /* Article */
+    #post-info {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    #post-info .post-title {
+        font-size: 1.4rem;
+        line-height: 1.5;
+    }
+
+    #post-meta {
+        font-size: 0.75rem;
+        line-height: 1.9;
+    }
+
+    #article-container {
+        padding-left: 14px;
+        padding-right: 14px;
+        font-size: 14.5px;
+    }
+
+    /* Homepage cards */
+    #recent-posts .recent-post-info {
+        padding: 15px;
+    }
+
+    #recent-posts .recent-post-info .article-title {
+        font-size: 1.05rem;
+    }
+
+    /* About */
+    .starry-about-hero {
+        padding: 21px 17px;
+    }
+
+    .starry-about-intro h1 {
+        font-size: 1.5rem;
+    }
+
+    .starry-about-card {
+        padding: 17px 15px;
+    }
+
+    /* Projects */
+    .starry-project-content {
+        padding: 17px;
+    }
+
+    .starry-project-actions {
+        gap: 8px;
+    }
+
+    .starry-project-actions a {
+        padding: 7px 10px;
+        font-size: 0.78rem;
+    }
+
+    /* Friend links */
+    .flink .flink-list-item {
+        padding: 14px;
+    }
+
+    .flink .flink-item-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+}
+
+
+/* =========================================================
+   60. Keyboard Accessibility
+   ========================================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid rgba(82, 109, 235, 0.6);
+    outline-offset: 3px;
+}
+
+/* Avoid hover-only interaction */
+@media (hover: none) {
+
+    #recent-posts > .recent-post-item:hover,
+    .starry-about-grid .starry-about-card:hover,
+    .starry-project-card:hover,
+    #page.type-link .flink-list-item:hover {
+        transform: none;
+    }
+
+}
