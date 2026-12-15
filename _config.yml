@@ -109,3 +109,26 @@ theme: butterfly
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
+
+# --------------------------------------
+# Search Index
+# --------------------------------------
+
+search:
+  # 搜索索引文件
+  path: search.json
+  # 仅搜索博客文章
+  field: post
+  # 是否索引文章正文
+  content: true
+  # 生成纯文本内容，移除 HTML 标签
+  format: striptags
+
+# --------------------------------------
+# Markdown Renderer
+# --------------------------------------
+marked:
+  # Markdown 图片启用浏览器原生懒加载
+  lazyload: true
+  # 图注使用 Butterfly 自身的 photofigcaption
+  figcaption: false

@@ -3281,3 +3281,545 @@ button:focus-visible {
     }
 
 }
+
+/* =========================================================
+   Starry Blog - Search UI Refinement
+   ========================================================= */
+
+
+/* Desktop search dialog */
+#local-search .search-dialog {
+    top: 8vh;
+    width: 640px;
+    margin-left: -320px;
+
+    max-height: 84vh;
+    overflow: hidden;
+
+    background: var(--starry-card-bg);
+
+    border: 1px solid var(--starry-border);
+    border-radius: 15px;
+
+    box-shadow:
+            0 20px 65px rgba(15, 30, 65, 0.22);
+}
+
+/* Search heading */
+#local-search .search-dialog .search-nav {
+    margin-bottom: 18px;
+}
+
+#local-search .search-dialog .search-dialog-title {
+    color: var(--starry-text);
+
+    font-size: 1.12rem;
+    font-weight: 700;
+}
+
+/* Search input */
+#local-search .local-search-input input {
+    min-height: 40px;
+
+    color: var(--starry-text);
+    background: var(--starry-page-bg);
+
+    border: 1.5px solid var(--starry-primary);
+
+    transition:
+            box-shadow 0.2s ease,
+            border-color 0.2s ease;
+}
+
+#local-search .local-search-input input:focus {
+    border-color: var(--starry-primary);
+
+    box-shadow:
+            0 0 0 3px rgba(82, 109, 235, 0.13);
+}
+
+/* Search result area */
+#local-search .search-dialog .search-result-list {
+    max-height: calc(76vh - 190px);
+
+    margin-top: 12px;
+}
+
+/* Individual result */
+#local-search .search-result-list .local-search-hit-item {
+    margin: 5px 0;
+    padding: 9px 11px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    transition:
+            background 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.2s ease;
+}
+
+/* Hover */
+#local-search .search-result-list .local-search-hit-item:hover {
+    background: rgba(82, 109, 235, 0.055);
+
+    border-color: var(--starry-border);
+
+    transform: translateY(-1px);
+}
+
+/* Result title */
+#local-search .search-result-title {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--starry-text);
+
+    font-size: 0.93rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* Result description */
+#local-search .search-result {
+    color: var(--starry-text-secondary);
+
+    font-size: 0.86rem;
+    line-height: 1.75;
+
+    overflow-wrap: anywhere;
+}
+
+/* Keyword highlight */
+#local-search .search-keyword {
+    color: var(--starry-primary);
+
+    background: rgba(82, 109, 235, 0.11);
+
+    border-radius: 3px;
+
+    font-weight: 700;
+}
+
+/* Result count */
+#local-search #local-search-stats .search-result-stats {
+    color: var(--starry-text-muted);
+    font-size: 0.82rem;
+}
+
+/* Pagination */
+#local-search #local-search-pagination .ais-Pagination-link {
+    border-radius: 8px;
+}
+
+
+/* Mobile search */
+@media screen and (max-width: 768px) {
+
+    #local-search .search-dialog {
+        top: 0;
+        left: 0;
+
+        margin: 0;
+
+        width: 100%;
+        height: var(--search-height, 100vh);
+        max-height: 100%;
+
+        padding: 18px 15px;
+
+        border: 0;
+        border-radius: 0;
+    }
+
+    #local-search .search-dialog .search-result-list {
+        max-height: calc(var(--search-height, 100vh) - 230px);
+
+        margin-left: -15px;
+        margin-right: -15px;
+
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    #local-search .search-result-list .local-search-hit-item {
+        padding: 10px 8px;
+    }
+
+    #local-search .search-result-title {
+        font-size: 0.9rem;
+    }
+
+    #local-search .search-result {
+        font-size: 0.82rem;
+    }
+
+}
+
+/* =========================================================
+   Starry Blog - Iteration 3.2
+   Reading Experience
+   ========================================================= */
+
+
+/* =========================================================
+   61. Global Reading Progress
+   ========================================================= */
+
+/* Scroll percentage in back-to-top button */
+#rightside #go-up .scroll-percent {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Improve floating button transition */
+#rightside #go-up {
+    transition:
+            background-color 0.2s ease,
+            transform 0.2s ease;
+}
+
+
+/* =========================================================
+   62. Reading Mode Layout
+   ========================================================= */
+
+/* Reading mode main post */
+body.read-mode #post {
+    width: 100%;
+    max-width: 980px;
+
+    margin: 0 auto;
+
+    padding: 0 20px;
+}
+
+/* Reading mode title */
+body.read-mode #post-info {
+    max-width: 820px;
+
+    margin: 0 auto;
+
+    padding: 42px 24px 20px;
+}
+
+/* Reading mode article content */
+body.read-mode #article-container {
+    max-width: 820px;
+
+    margin: 0 auto;
+
+    padding: 20px 24px 65px;
+
+    font-size: 17px;
+    line-height: 2;
+}
+
+/* Paragraph spacing */
+body.read-mode #article-container p {
+    margin-bottom: 1.45em;
+    line-height: 2;
+}
+
+/* Headings */
+body.read-mode #article-container h1,
+body.read-mode #article-container h2,
+body.read-mode #article-container h3,
+body.read-mode #article-container h4 {
+    line-height: 1.55;
+}
+
+/* Heading spacing */
+body.read-mode #article-container h2 {
+    margin-top: 2.2em;
+    margin-bottom: 1.1em;
+}
+
+/* List spacing */
+body.read-mode #article-container li {
+    margin: 0.55em 0;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   63. Reading Mode Exit Button
+   ========================================================= */
+
+body.read-mode .exit-readmode {
+    width: 44px;
+    height: 44px;
+
+    color: #FFFFFF;
+
+    background: var(--starry-primary);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+
+    box-shadow:
+            0 5px 18px rgba(82, 109, 235, 0.25);
+
+    transition:
+            background 0.2s ease,
+            transform 0.2s ease;
+}
+
+body.read-mode .exit-readmode:hover {
+    background: var(--starry-primary-hover);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   64. Code Copy Feedback
+   ========================================================= */
+
+/* Butterfly native copy notification */
+.copy-notice {
+    padding: 9px 16px !important;
+
+    color: #FFFFFF !important;
+    background: var(--starry-primary) !important;
+
+    border: 0 !important;
+    border-radius: 9px !important;
+
+    box-shadow:
+            0 7px 22px rgba(35, 52, 82, 0.20);
+}
+
+
+/* =========================================================
+   65. Reading Mode Responsive
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+
+    body.read-mode #post {
+        max-width: 100%;
+        padding: 0 8px;
+    }
+
+    body.read-mode #post-info {
+        padding: 30px 14px 15px;
+    }
+
+    body.read-mode #article-container {
+        max-width: 100%;
+
+        padding: 15px 16px 45px;
+
+        font-size: 15.5px;
+        line-height: 1.9;
+    }
+
+    body.read-mode #article-container p {
+        line-height: 1.9;
+        margin-bottom: 1.25em;
+    }
+
+    body.read-mode #article-container h2 {
+        margin-top: 1.8em;
+    }
+
+    body.read-mode .exit-readmode {
+        top: auto;
+        right: 20px;
+        bottom: 24px;
+
+        width: 42px;
+        height: 42px;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    body.read-mode #article-container {
+        padding-left: 13px;
+        padding-right: 13px;
+
+        font-size: 15px;
+    }
+
+}
+
+/* =========================================================
+   Starry Blog - Iteration 3.4
+   Image and Content Interaction
+   ========================================================= */
+
+
+/* =========================================================
+   66. Article Image Caption
+   ========================================================= */
+
+#article-container .img-alt {
+    max-width: 92%;
+
+    margin: -0.9em auto 1.7em;
+
+    color: var(--starry-text-muted);
+
+    font-size: 0.83rem;
+    line-height: 1.7;
+
+    text-align: center;
+    letter-spacing: 0.015em;
+}
+
+/* Caption in dark mode */
+html[data-theme="dark"] #article-container .img-alt {
+    color: var(--starry-text-muted);
+}
+
+
+/* =========================================================
+   67. Article Image Experience
+   ========================================================= */
+
+/* Image presentation */
+#article-container img {
+    display: block;
+
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 12px;
+}
+
+/* Keep image proportions */
+#article-container figure img {
+    object-fit: contain;
+}
+
+/* Image loading and display */
+#article-container img[loading="lazy"] {
+    scroll-margin-top: 90px;
+}
+
+/* Responsive caption */
+@media screen and (max-width: 768px) {
+
+    #article-container .img-alt {
+        max-width: 96%;
+
+        margin: -0.7em auto 1.4em;
+
+        font-size: 0.78rem;
+    }
+
+}
+
+
+/* =========================================================
+   68. Snackbar
+   ========================================================= */
+
+.snackbar-container {
+    border-radius: 10px !important;
+
+    box-shadow:
+            0 8px 26px rgba(25, 39, 67, 0.20) !important;
+
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+/* Snackbar mobile layout */
+@media screen and (max-width: 480px) {
+
+    .snackbar-container {
+        max-width: calc(100vw - 28px);
+        font-size: 0.82rem;
+    }
+
+}
+
+/* =========================================================
+   Starry Blog - Iteration 3.5
+   Global Interaction Refinement
+   ========================================================= */
+
+
+/* =========================================================
+   69. Search Keyboard Accessibility
+   ========================================================= */
+
+#search-button > .search[role="button"] {
+    cursor: pointer;
+    border-radius: 7px;
+    transition:
+            color 0.2s ease,
+            background 0.2s ease;
+}
+
+#search-button > .search[role="button"]:focus-visible {
+    outline: 3px solid rgba(82, 109, 235, 0.65);
+    outline-offset: 4px;
+
+    color: var(--starry-primary);
+}
+
+
+/* =========================================================
+   70. Rightside Keyboard Accessibility
+   ========================================================= */
+
+#rightside button:focus-visible,
+.exit-readmode:focus-visible {
+    outline: 3px solid rgba(82, 109, 235, 0.65);
+    outline-offset: 3px;
+
+    border-radius: 9px;
+}
+
+/* Visible focus for navigation */
+#nav a:focus-visible,
+#sidebar-menus a:focus-visible {
+    outline: 2px solid var(--starry-primary);
+    outline-offset: 3px;
+    border-radius: 5px;
+}
+
+
+/* =========================================================
+   71. Interaction Feedback
+   ========================================================= */
+
+/* Back to top */
+#rightside #go-up {
+    transition:
+            transform 0.2s ease,
+            background-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+#rightside #go-up:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+            0 5px 15px rgba(82, 109, 235, 0.20);
+}
+
+/* Avoid excessive hover movement on mobile */
+@media (hover: none) {
+
+    #rightside #go-up:hover {
+        transform: none;
+    }
+
+}
+
+/* Respect reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+
+    #rightside #go-up,
+    #search-button > .search[role="button"] {
+        transition: none;
+    }
+
+}
